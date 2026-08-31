@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{% if title %}{{ title }} | JuneTrial{% else %}JuneTrial | Vehicle Guides, Products & News{% endif %}</title>
+    <meta name="description" content="{% if description %}{{ description }}{% else %}Vehicle news, product insights, reviews and practical guides for enthusiasts and everyday drivers.{% endif %}" />
+    <meta property="og:title" content="{% if title %}{{ title }} | JuneTrial{% else %}JuneTrial{% endif %}" />
+    <meta property="og:description" content="{% if description %}{{ description }}{% endif %}" />
+    <meta property="og:image" content="{{ ogImage | default('/assets/images/og-placeholder.png') }}" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body class="site">
+    {% include "components/header.njk" %}
+    <main class="main-content">
+      {{ content | safe }}
+    </main>
+    {% include "components/footer.njk" %}
+    <script src="/assets/js/site.js" defer></script>
+  </body>
+</html>

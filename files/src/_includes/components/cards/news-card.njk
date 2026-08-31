@@ -1,0 +1,11 @@
+<article class="card news-card">
+  <a href="/news/{{ item.slug }}/" class="card-link">
+    <div class="card-image" style="background-image:url('{{ item.image }}')" role="img" aria-label="{{ item.title }}"></div>
+    <div class="card-body">
+      <p class="meta">{{ item.category }} · {{ item.date }}</p>
+      <h3>{{ item.title }}</h3>
+      <p class="excerpt">{{ item.excerpt }}</p>
+      <div class="card-actions"><span class="btn small">Read More</span></div>
+    </div>
+  </a>
+</article>

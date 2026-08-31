@@ -1,0 +1,21 @@
+---
+pagination:
+  data: blogs
+  size: 1
+  alias: item
+permalink: "/blog/{{ item.slug }}/"
+---
+{% set title = item.title %}
+{% set description = item.excerpt %}
+{% set ogImage = item.image %}
+{% layout "layouts/base.njk" %}
+<article class="container detail-page blog-detail">
+  <div class="detail-hero" style="background-image:url('{{ item.image }}')"></div>
+  <h1>{{ item.title }}</h1>
+  <p class="meta">{{ item.category }} · {{ item.date }} · By JuneTrial</p>
+
+  <section class="content">
+    <p>{{ item.excerpt }}</p>
+    <p>Full article placeholder. Replace with content as needed.</p>
+  </section>
+</article>

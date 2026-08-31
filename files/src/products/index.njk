@@ -1,0 +1,26 @@
+---
+title: "Products"
+layout: layouts/base.njk
+description: "Products & accessories."
+---
+<section class="container section">
+  <h1>Products</h1>
+
+  <div class="filters">
+    <label>Category:
+      <select id="productCategoryFilter">
+        <option value="">All</option>
+        <option value="Recovery">Recovery</option>
+        <option value="Towing">Towing</option>
+        <option value="Camping">Camping</option>
+        <option value="Accessories">Accessories</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="productsList" class="grid cards-grid">
+    {% for product in products %}
+      {% include "components/cards/product-card.njk" with { item: product } %}
+    {% endfor %}
+  </div>
+</section>

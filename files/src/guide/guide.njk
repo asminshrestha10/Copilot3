@@ -1,0 +1,31 @@
+---
+pagination:
+  data: guides
+  size: 1
+  alias: item
+permalink: "/guide/{{ item.slug }}/"
+---
+{% set title = item.title %}
+{% set description = item.excerpt %}
+{% set ogImage = item.image %}
+{% layout "layouts/base.njk" %}
+<article class="container detail-page guide-detail">
+  <div class="detail-hero" style="background-image:url('{{ item.image }}')"></div>
+  <h1>{{ item.title }}</h1>
+  <p class="meta">{{ item.category }}</p>
+
+  <section class="content">
+    <p>{{ item.excerpt }}</p>
+    <h2>Step-by-step</h2>
+    <ol>
+      <li>Step 1 — placeholder</li>
+      <li>Step 2 — placeholder</li>
+      <li>Step 3 — placeholder</li>
+    </ol>
+
+    <h3>Recommended products</h3>
+    <ul>
+      <li><a href="/products/recovery-boards/">Recovery Boards</a></li>
+    </ul>
+  </section>
+</article>

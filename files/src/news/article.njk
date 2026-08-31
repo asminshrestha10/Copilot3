@@ -1,0 +1,20 @@
+---
+pagination:
+  data: news
+  size: 1
+  alias: item
+permalink: "/news/{{ item.slug }}/"
+---
+{% set title = item.title %}
+{% set description = item.excerpt %}
+{% set ogImage = item.image %}
+{% layout "layouts/base.njk" %}
+<article class="container detail-page news-detail">
+  <div class="detail-hero" style="background-image:url('{{ item.image }}')"></div>
+  <h1>{{ item.title }}</h1>
+  <p class="meta">{{ item.category }} · {{ item.date }}</p>
+
+  <section class="content">
+    <p>{{ item.content }}</p>
+  </section>
+</article>

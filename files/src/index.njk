@@ -1,0 +1,63 @@
+---
+title: "Explore. Understand. Drive."
+description: "Vehicle news, product insights, reviews and practical guides for enthusiasts and everyday drivers."
+layout: layouts/base.njk
+---
+<section class="hero">
+  <div class="hero-inner container">
+    <div class="hero-image" style="background-image:url('/assets/images/vehicles/vehicle-01.svg')"></div>
+    <div class="hero-copy">
+      <h1>Explore. Understand. Drive.</h1>
+      <p>Vehicle news, product insights, reviews and practical guides for enthusiasts and everyday drivers.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/vehicles/">Explore Vehicles</a>
+        <a class="btn ghost" href="/news/">Read Latest</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Featured Vehicles</h2>
+  <div class="grid cards-grid">
+    {% for vehicle in collections.all | where("inputPath", "src/_data/vehicles.js") | first(10) %}
+      {% include "components/cards/vehicle-card.njk" with { item: vehicle } %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Featured Products</h2>
+  <div class="grid cards-grid">
+    {% for product in collections.all | where("inputPath", "src/_data/products.js") | first(10) %}
+      {% include "components/cards/product-card.njk" with { item: product } %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Latest News</h2>
+  <div class="grid cards-grid">
+    {% for article in collections.all | where("inputPath", "src/_data/news.js") | first(10) %}
+      {% include "components/cards/news-card.njk" with { item: article } %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Latest Blog</h2>
+  <div class="grid cards-grid">
+    {% for post in collections.all | where("inputPath", "src/_data/blogs.js") | first(10) %}
+      {% include "components/cards/blog-card.njk" with { item: post } %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Featured Guides</h2>
+  <div class="grid cards-grid">
+    {% for guide in collections.all | where("inputPath", "src/_data/guides.js") | first(10) %}
+      {% include "components/cards/guide-card.njk" with { item: guide } %}
+    {% endfor %}
+  </div>
+</section>

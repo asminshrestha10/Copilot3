@@ -1,0 +1,13 @@
+---
+title: "Guides"
+layout: layouts/base.njk
+description: "Practical guides for vehicle owners."
+---
+<section class="container section">
+  <h1>Guides</h1>
+  <div class="grid cards-grid">
+    {% for g in guides %}
+      {% include "components/cards/guide-card.njk" with { item: g } %}
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+pagination:
+  data: products
+  size: 1
+  alias: item
+permalink: "/products/{{ item.slug }}/"
+---
+{% set title = item.title %}
+{% set description = item.excerpt %}
+{% set ogImage = item.image %}
+{% layout "layouts/base.njk" %}
+<article class="container detail-page product-detail">
+  <div class="detail-hero" style="background-image:url('{{ item.image }}')"></div>
+  <h1>{{ item.title }}</h1>
+  <p class="meta">{{ item.category }} · {{ item.price }}</p>
+
+  <section class="overview">
+    <h2>Description</h2>
+    <p>{{ item.description }}</p>
+    <h3>Features</h3>
+    <ul>{% for f in item.features %}<li>{{ f }}</li>{% endfor %}</ul>
+    <h3>Specifications</h3>
+    <pre>{{ item.specs | dump }}</pre>
+  </section>
+
+  <section class="purchase">
+    <p class="price">Price: <strong>{{ item.price }}</strong></p>
+    <p>
+      <a class="btn" href="{{ item.amazonAffiliateLink }}" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
+    </p>
+    <p class="affiliate small">As an Amazon Associate, JuneTrial may earn from qualifying purchases.</p>
+  </section>
+</article>

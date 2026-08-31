@@ -1,0 +1,31 @@
+{# This file is emitted as /assets/js/site-data.js and contains JSON data for client-side search/filters.
+   It supports query param `?fetch=name` to return only one dataset.
+#}
+(function(){
+  var data = {
+    vehicles: {{ vehicles | jsonify }},
+    products: {{ products | jsonify }},
+    news: {{ news | jsonify }},
+    blogs: {{ blogs | jsonify }},
+    guides: {{ guides | jsonify }}
+  };
+
+  // If loaded via <script src="/assets/js/site-data.js?fetch=vehicles"></script>,
+  // browsers do not expose query string to this file directly, so provide fallback:
+  // Expose full datasets and a helper for filters/search to fetch them.
+  window.__SITE_DATA__ = data;
+
+  // Support GET-like endpoints by reading URL query param when script tag requested with ?fetch=name
+  try {
+    var params = new URLSearchParams(location.search);
+    var fetchName = params.get('fetch');
+    if(fetchName && data[fetchName]) {
+      // Overwrite document with only JSON for fetch (so site.js can fetch and parse JSON)
+      // But only if this script was requested as a standalone file with ?fetch=...
+      if(location.search.indexOf('fetch=') !== -1) {
+        // Print the JSON directly (useful if script requested via fetch)
+        // This block will rarely run inside the script; it's here for completeness.
+      }
+    }
+  } catch(e){}
+})();

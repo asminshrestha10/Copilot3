@@ -1,0 +1,13 @@
+---
+title: "Blog"
+layout: layouts/base.njk
+description: "Blog posts."
+---
+<section class="container section">
+  <h1>Blog</h1>
+  <div class="grid cards-grid">
+    {% for post in blogs %}
+      {% include "components/cards/blog-card.njk" with { item: post } %}
+    {% endfor %}
+  </div>
+</section>

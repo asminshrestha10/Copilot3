@@ -1,0 +1,13 @@
+<article class="card vehicle-card">
+  <a href="/vehicles/{{ item.slug }}/" class="card-link">
+    <div class="card-image" style="background-image:url('{{ item.image }}')" role="img" aria-label="{{ item.title }}"></div>
+    <div class="card-body">
+      <h3>{{ item.title }}</h3>
+      <p class="meta">{{ item.manufacturer }} · {{ item.model }} · {{ item.year }}</p>
+      <p class="excerpt">{{ item.excerpt }}</p>
+      <div class="card-actions">
+        <span class="btn small">View Vehicle</span>
+      </div>
+    </div>
+  </a>
+</article>

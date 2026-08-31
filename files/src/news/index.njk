@@ -1,0 +1,13 @@
+---
+title: "News"
+layout: layouts/base.njk
+description: "Latest automotive news."
+---
+<section class="container section">
+  <h1>News</h1>
+  <div class="grid cards-grid">
+    {% for article in news %}
+      {% include "components/cards/news-card.njk" with { item: article } %}
+    {% endfor %}
+  </div>
+</section>

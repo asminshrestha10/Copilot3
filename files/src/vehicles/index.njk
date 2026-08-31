@@ -1,0 +1,25 @@
+---
+title: "Vehicles"
+layout: layouts/base.njk
+description: "Browse vehicles on JuneTrial."
+---
+<section class="container section">
+  <h1>Vehicles</h1>
+
+  <div class="filters">
+    <label>Filter:
+      <select id="vehicleCategoryFilter">
+        <option value="">All</option>
+        <option value="UTE">UTE</option>
+        <option value="4WD">4WD</option>
+        <option value="SUV">SUV</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="vehiclesList" class="grid cards-grid">
+    {% for vehicle in vehicles %}
+      {% include "components/cards/vehicle-card.njk" with { item: vehicle } %}
+    {% endfor %}
+  </div>
+</section>

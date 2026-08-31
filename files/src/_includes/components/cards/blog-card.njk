@@ -1,0 +1,9 @@
+<article class="card blog-card">
+  <a href="/blog/{{ item.slug }}/" class="card-link">
+    <div class="card-image" style="background-image:url('{{ item.image }}')" role="img" aria-label="{{ item.title }}"></div>
+    <div class="card-body">
+      <p class="meta">{{ item.category }} · {{ item.date }}</p>
+      <h3>{{ item.title }}</h3>
+    </div>
+  </a>
+</article>

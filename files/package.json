@@ -1,0 +1,13 @@
+{
+  "name": "junetrial-site",
+  "version": "1.0.0",
+  "description": "JuneTrial - automotive editorial site (static) - Eleventy",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "clean": "rm -rf .cache docs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.0"
+  }
+}

@@ -1,0 +1,54 @@
+---
+pagination:
+  data: vehicles
+  size: 1
+  alias: item
+permalink: "/vehicles/{{ item.slug }}/"
+---
+{% set title = item.title %}
+{% set description = item.excerpt %}
+{% set ogImage = item.image %}
+{% layout "layouts/base.njk" %}
+<article class="container detail-page vehicle-detail">
+  <div class="detail-hero" style="background-image:url('{{ item.image }}')"></div>
+  <h1>{{ item.title }}</h1>
+  <p class="meta">{{ item.manufacturer }} · {{ item.model }} · {{ item.year }}</p>
+
+  <section class="overview">
+    <h2>Overview</h2>
+    <p>{{ item.overview }}</p>
+  </section>
+
+  <section class="specs">
+    <h2>Specifications</h2>
+    <dl>
+      <dt>Engine</dt><dd>{{ item.specs.engine }}</dd>
+      <dt>Power</dt><dd>{{ item.specs.power }}</dd>
+      <dt>Torque</dt><dd>{{ item.specs.torque }}</dd>
+      <dt>Dimensions</dt><dd>{{ item.specs.dimensions }}</dd>
+      <dt>Towing capacity</dt><dd>{{ item.specs.towing_capacity }}</dd>
+      <dt>Payload</dt><dd>{{ item.specs.payload }}</dd>
+      <dt>Ground clearance</dt><dd>{{ item.specs.ground_clearance }}</dd>
+    </dl>
+  </section>
+
+  <section class="pros-cons">
+    <h2>Pros & Cons</h2>
+    <ul class="pros">
+      {% for p in item.pros %}<li>{{ p }}</li>{% endfor %}
+    </ul>
+    <ul class="cons">
+      {% for c in item.cons %}<li>{{ c }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="related">
+    <h2>Related</h2>
+    <p>Related products, guides and blogs are linked below.</p>
+    <ul>
+      {% for rp in item.relatedProducts %}
+        <li><a href="/products/{{ rp }}/">{{ rp }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+</article>

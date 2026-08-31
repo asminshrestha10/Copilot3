@@ -1,0 +1,10 @@
+<article class="card guide-card">
+  <a href="/guide/{{ item.slug }}/" class="card-link">
+    <div class="card-image" style="background-image:url('{{ item.image }}')" role="img" aria-label="{{ item.title }}"></div>
+    <div class="card-body">
+      <h3>{{ item.title }}</h3>
+      <p class="excerpt">{{ item.excerpt }}</p>
+      <p class="meta">{{ item.category }}</p>
+    </div>
+  </a>
+</article>
